@@ -72,21 +72,21 @@ This is some sample Razor code which shows a few images which are clickable.
 NOTE: Inside the `public HomeModule(IAuthenticationService authenticationService)`
 ```c#
 Get["/RedirectToAuthenticate/{providerKey}"] = parameters =>
-                                                {
-                                                    // State key.
-                                                    Session[SessionGuidKey] = Guid.NewGuid();
+{
+    // State key.
+    Session[SessionGuidKey] = Guid.NewGuid();
 
-                                                    var authenticationServiceSettings = AuthenticationServiceSettingsFactory.
-                                                        GetAuthenticateServiceSettings(parameters.providerKey);
-                                                    authenticationServiceSettings.State =
-                                                        Session[SessionGuidKey].ToString();
-                                                               
-                                                    Uri uri =
-                                                        authenticationService.
-                                                            RedirectToAuthenticationProvider(authenticationServiceSettings);
-                                                               
-                                                    return Response.AsRedirect(uri.AbsoluteUri);
-                                                };
+    var authenticationServiceSettings = AuthenticationServiceSettingsFactory.
+        GetAuthenticateServiceSettings(parameters.providerKey);
+    authenticationServiceSettings.State =
+        Session[SessionGuidKey].ToString();
+               
+    Uri uri =
+        authenticationService.
+            RedirectToAuthenticationProvider(authenticationServiceSettings);
+               
+    return Response.AsRedirect(uri.AbsoluteUri);
+};
 
 ```
 
@@ -103,38 +103,38 @@ public class AuthenticateCallbackViewModel
 NOTE: Inside the `public HomeModule(IAuthenticationService authenticationService)`
 ```c#
 Get["/AuthenticateCallback"] = parameters =>
-                                           {
-                                               if (string.IsNullOrEmpty(Request.Query.providerKey))
-                                               {
-                                                   throw new ArgumentNullException("providerKey");
-                                               }
+{
+   if (string.IsNullOrEmpty(Request.Query.providerKey))
+   {
+       throw new ArgumentNullException("providerKey");
+   }
 
-                                               // It's possible that a person might hit this resource directly, before any session value
-                                               // has been set. As such, we should just fake some state up, which will not match the
-                                               // CSRF check.
-                                               var existingState = (Guid)(Session[SessionGuidKey] ?? Guid.NewGuid());
+   // It's possible that a person might hit this resource directly, before any session value
+   // has been set. As such, we should just fake some state up, which will not match the
+   // CSRF check.
+   var existingState = (Guid)(Session[SessionGuidKey] ?? Guid.NewGuid());
 
-                                               var model = new AuthenticateCallbackViewModel();
+   var model = new AuthenticateCallbackViewModel();
 
-                                               var querystringParameters = new NameValueCollection();
-                                               foreach (var item in Request.Query)
-                                               {
-                                                   querystringParameters.Add(item, Request.Query[item]);
-                                               }
+   var querystringParameters = new NameValueCollection();
+   foreach (var item in Request.Query)
+   {
+       querystringParameters.Add(item, Request.Query[item]);
+   }
 
-                                               try
-                                               {
-                                                   model.AuthenticatedClient =
-                                                       authenticationService.CheckCallback(Request.Query.providerKey,
-                                                                                           querystringParameters,
-                                                                                           existingState.ToString());
-                                               }
-                                               catch (Exception exception)
-                                               {
-                                                   model.Exception = exception;
-                                               }
+   try
+   {
+       model.AuthenticatedClient =
+           authenticationService.CheckCallback(Request.Query.providerKey,
+                                               querystringParameters,
+                                               existingState.ToString());
+   }
+   catch (Exception exception)
+   {
+       model.Exception = exception;
+   }
 
 
-                                               return View["AuthenticateCallback", model];
-                                           };
+   return View["AuthenticateCallback", model];
+};
 ```
