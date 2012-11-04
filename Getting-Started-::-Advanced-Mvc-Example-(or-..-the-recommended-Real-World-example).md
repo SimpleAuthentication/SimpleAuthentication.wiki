@@ -11,7 +11,7 @@ _If I was going to use this package library, then this would be the way I would 
 
 ### Step 2 - Setup the providers.
 
-A good place to do this with Dependency Injection. Lets use [StructureMap](http://docs.structuremap.net/) to do this :)
+A good place to do this is with Dependency Injection. Lets use [StructureMap](http://docs.structuremap.net/) to do this :)
 ```c#
 // Define a Registry.
 public class AuthenticationRegistry : Registry
