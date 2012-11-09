@@ -61,9 +61,9 @@ This is some sample Razor code which shows a few images which are clickable.
 <div id="container">
     <fieldset title="Login">
         <legend>Login:</legend>
-        <a href="/RedirectToAuthenticate?providerKey=Twitter"><img src="/Content/twitter_32.png"/></a>
-        <a href="/RedirectToAuthenticate?providerKey=Facebook"><img src="/Content/facebook_32.png" /></a>
-        <a href="/RedirectToAuthenticate?providerKey=Google"><img src="/Content/google_32.png"/></a>
+        <a href="/RedirectToAuthenticate/Twitter"><img src="/Content/twitter_32.png"/></a>
+        <a href="/RedirectToAuthenticate/Facebook"><img src="/Content/facebook_32.png" /></a>
+        <a href="/RedirectToAuthenticate/Google"><img src="/Content/google_32.png"/></a>
     </fieldset>
 </div>
 ```
