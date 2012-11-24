@@ -17,8 +17,8 @@ A good place to do this is with Dependency Injection. Lets use [StructureMap](ht
 public class AuthenticationRegistry : Registry
 {
     public AuthenticationRegistry(IAuthenticationProvider facebookProvider,
-                                    IAuthenticationProvider googleProvider,
-                                    IAuthenticationProvider twitterProvider)
+                                  IAuthenticationProvider googleProvider,
+                                  IAuthenticationProvider twitterProvider)
     {
         var authenticationService = new AuthenticationService();
 
