@@ -10,7 +10,7 @@ There are two ways you can use this library while you practice TDD.
 ### Simple 99% 'ers - Use the Fake Providers.
 
 ```c#
-// Assert.
+// Arrange.
 var authenticationService = new AuthenticationService();
 authenticationService.AddProvider(new FakeFacebookProvider(
     new Uri("http://localhost:1338/home/AuthenticateCallback?providerKey=facebook"));
@@ -27,7 +27,7 @@ Assert.NotNull(result);
 
 or an error occurs, like the user doesn't accept the providers accept policy.
 ```c#
-// Assert.
+// Arrange.
 var authenticationService = new AuthenticationService();
 var facebookProvider =
     new FakeFacebookProvider(new Uri("http://localhost:1338/home/AuthenticateCallbackThatErrors?providerKey=facebook"))
