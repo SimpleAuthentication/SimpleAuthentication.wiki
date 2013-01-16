@@ -2,7 +2,7 @@
 
 This is a simple and quick way to using the library to authenticate with a Provider.
 
-This example doesn't use any [Cross-Site Scripting](http://en.wikipedia.org/wiki/Cross-site_scripting) preventions - the advanced example does that (but adds requires a wee bit more code to setup).
+This example doesn't use any [Cross-Site Scripting](http://en.wikipedia.org/wiki/Cross-site_scripting) prevention's - the advanced example does that (but requires a wee bit more code to setup).
 
 ### Step 1 - Create some applications/account with your provider
 * Facebook: _Just Step 1_ :: http://developers.facebook.com/docs/howtos/login/server-side-login/
