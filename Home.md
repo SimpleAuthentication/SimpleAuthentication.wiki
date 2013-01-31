@@ -4,6 +4,10 @@
 - [[NancyFX Automatic Setup]]
 - [[MVC Manual Setup]]
 
+## Nugets
+- [WorldDomination.Web.Authentication](http://nuget.org/packages/WorldDomination.Web.Authentication/)
+- [Nancy.Authentication.Web](http://nuget.org/packages/Nancy.Authentication.WorldDomination/)
+
 ### Old Links
 
 - [[Feeling tricky? Use the Fake providers to avoid depending on the real 3rd Party Providers (for development purposes!)]]
