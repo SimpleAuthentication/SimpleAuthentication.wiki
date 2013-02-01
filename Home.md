@@ -1,4 +1,4 @@
-## Configuration
+## Setup
 
 - [[NancyFX Manual Setup]]
 - [[NancyFX Automatic Setup]]
