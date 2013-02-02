@@ -1,6 +1,6 @@
 ### Setup
  - [[NancyFX Manual Setup]]
- - NancyFX Automatic Setup
+ - [[NancyFX Automatic Setup]]
  - MVC Manual Setup
  - MVC Automatic Setup
 
