@@ -1,0 +1,111 @@
+Automated setup using the `Nancy.Authentication.WorldDomination` provider takes a lot of the effort out of having to setup OAuth in your project, by creating the Redirect and Callback for you, registering them in Nancy, and providing you with a simple interface to implement what *you* want to happen when the user has authenticated.
+
+The Install and Setup process is the same as [[NancyFX Manual Setup]], without the requirement of setting up Routes.
+
+This post is similar in content to the blog posts <http://www.philliphaydon.com/2013/01/oauth-with-nancyfx-and-world-domination-authentication>
+
+## Creating Keys/Secrets for your Providers
+
+***It is important to note that Routes are pre-defined in the Automated setup***
+
+Because routes are pre-defined, you will need to create your app keys for the URL format:
+
+`/authentication/authenticatecallback?providerkey=*provider*`
+
+So for the 3 providers, the urls will be:
+
+- `/authentication/authenticatecallback?providerkey=twitter`
+- `/authentication/authenticatecallback?providerkey=facebook`
+- `/authentication/authenticatecallback?providerkey=google`
+
+***It is important that you register Google as lowercase, Google is case sensitive and if you don't register it lowercase, it wont work!***
+
+## Installing
+
+First up, start by installing the package `Nancy.Authentication.WorldDomination` to your Nancy project.
+
+> PM> Install-Package Nancy.Authentication.WorldDomination
+
+This will install the `WorldDomination.Web.Authentication` package along with it.
+
+You can find the Nuget packages here: 
+
+- <http://nuget.org/packages/WorldDomination.Web.Authentication/>
+- <http://nuget.org/packages/Nancy.Authentication.WorldDomination/>
+
+## Configuring WorldDomination.Web.Authentication
+
+There's two ways to configure the library, the [[web.config Configuration]] way is the same for both MVC and NancyFX. So this will be shown using the Bootstrapper.
+
+In your Bootstrapper, override the `ConfigureApplicationContainer`, create an instance of your
+
+```csharp
+public class SampleBootstrapper : DefaultNancyBootstrapper
+{
+    private const string TwitterConsumerKey = "*key*";
+    private const string TwitterConsumerSecret = "*secret*";
+    private const string FacebookAppId = "*key*";
+    private const string FacebookAppSecret = "*secret*";
+    private const string GoogleConsumerKey = "*key*";
+    private const string GoogleConsumerSecret = "*secret*";
+
+    protected override void ConfigureApplicationContainer(TinyIoCContainer container)
+    {
+        base.ConfigureApplicationContainer(container);
+
+        var twitterProvider = new TwitterProvider(TwitterConsumerKey, TwitterConsumerSecret);
+        var facebookProvider = new FacebookProvider(FacebookAppId, FacebookAppSecret);
+        var googleProvider = new GoogleProvider(GoogleConsumerKey, GoogleConsumerSecret);
+
+        var authenticationService = new AuthenticationService();
+
+        authenticationService.AddProvider(twitterProvider);
+        authenticationService.AddProvider(facebookProvider);
+        authenticationService.AddProvider(googleProvider);
+
+        container.Register<IAuthenticationService>(authenticationService);
+    }   
+}
+```
+
+## Linking in your view
+
+`Nancy.Authentication.WorldDomination` doesn't have a magical UI for you to slap into your website, you need to do this yourself, and all it requires is some links, this means you get full control and flexibility over creating a UI and don't have to try accommodate to some crappy HTML we could have come up with.
+
+In your UI you will want to create some anchor tags that link to your Redirect route. 
+
+***Unlike the Manual setup, the routes are pre-defined in the automated setup. So you must ensure the urls are as defined below***
+
+The route format is
+
+> /authentication/redirect/{providerkey}
+
+So create links in your webpage that link to the providers you wish to use like so
+
+```html
+<a href="/authentication/redirect/twitter">Login with Twitter</a>
+<a href="/authentication/redirect/facebook">Login with Facebook</a>
+<a href="/authentication/redirect/google">Login with Google</a>
+```
+
+You can use images, text, what ever you want, so long as you link the user to the correct route, everything will be fine.
+
+## Implementing IAuthenticationCallbackProvider
+
+This is the last part, simply create a class and inherit `IAuthenticationCallbackProvider`, we will pass you the `AuthenticateCallbackData` and the `NancyModule`, which will allow you to do your thing.
+
+This is where you can Save the user to the Database, authenticate with your own system, create an authentication cookie. What ever you want.
+
+```csharp
+public class SampleAuthenticationCallbackProvider : IAuthenticationCallbackProvider
+{
+    public dynamic Process(NancyModule nancyModule, AuthenticateCallbackData model)
+    {
+        return nancyModule.Negotiate.WithView("AuthenticateCallback").WithModel(model);
+    }
+}
+```
+
+This is a very very basic scenario that we use in the Samples product, where we simply pass the data to the view and render it. JabbR has a more complex implementation that you can see here <https://gist.github.com/4674109>
+
+That's all there is to it. 
