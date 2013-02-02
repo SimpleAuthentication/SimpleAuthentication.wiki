@@ -6,7 +6,7 @@ This differs from the easier setup using the Nancy.Authentication.WorldDominatio
 
 First up, start by installing the package `WorldDomination.Web.Authentication` to your Nancy project.
 
-> PM> Install-Package Nancy.Authentication.WorldDomination
+> PM> Install-Package WorldDomination.Web.Authentication
 
 You can find the Nuget package here: <http://nuget.org/packages/WorldDomination.Web.Authentication/>
 
