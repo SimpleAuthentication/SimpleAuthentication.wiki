@@ -11,4 +11,4 @@
 ### Provider Configuration
  - [web.config](https://github.com/PureKrome/WorldDomination.Web.Authentication/wiki/Web.config-configuration)
  - global.asax
- - bootstrapper
+ - [bootstrapper](https://github.com/PureKrome/WorldDomination.Web.Authentication/wiki/Bootstrapper-Configuration)
