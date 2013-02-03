@@ -47,7 +47,7 @@ public class SampleBootstrapper : DefaultNancyBootstrapper
 
 ## Linking in your view
 
-Nancy.Authentication.WorldDomination doesn't have a magical UI for you to slap into your website, you need to do this yourself, and all it requires is some links, this means you get full control and flexibility over creating a UI and don't have to try accommodate to some crappy HTML we could have come up with.
+`WorldDomination.Web.Authentication` doesn't have a magical UI for you to slap into your website, you need to do this yourself, and all it requires is some links, this means you get full control and flexibility over creating a UI and don't have to try accommodate to some crappy HTML we could have come up with.
 
 In your UI you will want to create some anchor tags that link to your Redirect route. 
 
