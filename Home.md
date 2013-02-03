@@ -9,6 +9,22 @@
 - [WorldDomination.Web.Authentication](http://nuget.org/packages/WorldDomination.Web.Authentication/)
 - [Nancy.Authentication.Web](http://nuget.org/packages/Nancy.Authentication.WorldDomination/)
 
+## Available Providers
+There are 3 main providers that come with the core project, these are:
+
+- Facebook ([Facebook API](http://developers.facebook.com/docs/howtos/login/server-side-login/) - Only step 1 is required)
+- Google ([Google API](https://code.google.com/apis/console/?pli=1#access))
+- Twitter ([Twitter API](https://dev.twitter.com/))
+
+Additional providers are available using the WorldDomination.Web.Authentication.ExtraProviders nuget, this currently includes:
+
+- GitHub ([GitHub API](http://developer.github.com/v3/oauth/))
+- Windows Live ([Live Connect API](http://msdn.microsoft.com/en-us/library/live/hh243647.aspx))
+
+
+***
+
+
 ### Old Links
 
 - [[Feeling tricky? Use the Fake providers to avoid depending on the real 3rd Party Providers (for development purposes!)]]
@@ -16,11 +32,3 @@
 - [[Getting Started :: Simple Mvc Example]]
 - [[Test Driven Development - Yes! This library supports it!]]
 - [[Free Login Buttons]]
-
-### Provider Keys
-
-You need to signup and get a key/secret for each provider you wish to use, you can get them from the following URLs
-
-* Facebook: _Just Step 1_ :: http://developers.facebook.com/docs/howtos/login/server-side-login/
-* Google: https://code.google.com/apis/console/?pli=1#access
-* Twitter: https://dev.twitter.com/
