@@ -7,6 +7,7 @@
 
 ## Nugets
 - [WorldDomination.Web.Authentication](http://nuget.org/packages/WorldDomination.Web.Authentication/)
+- [WorldDomination.Web.Authentication.ExtraProviders](http://nuget.org/packages/WorldDomination.Web.Authentication.ExtraProviders/)
 - [Nancy.Authentication.Web](http://nuget.org/packages/Nancy.Authentication.WorldDomination/)
 
 ## Available Providers
@@ -16,7 +17,7 @@ There are 3 main providers that come with the core project, these are:
 - Google ([Google API](https://code.google.com/apis/console/?pli=1#access))
 - Twitter ([Twitter API](https://dev.twitter.com/))
 
-Additional providers are available using the WorldDomination.Web.Authentication.ExtraProviders nuget, this currently includes:
+Additional providers are available using the `WorldDomination.Web.Authentication.ExtraProviders` nuget, this currently includes:
 
 - GitHub ([GitHub API](http://developer.github.com/v3/oauth/))
 - Windows Live ([Live Connect API](http://msdn.microsoft.com/en-us/library/live/hh243647.aspx))
