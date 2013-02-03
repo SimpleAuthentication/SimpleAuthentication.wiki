@@ -9,6 +9,6 @@
  - [Nancy.Authentication.Web](http://nuget.org/packages/Nancy.Authentication.WorldDomination/)
 
 ### Provider Configuration
- - web.config
+ - [web.config](https://github.com/PureKrome/WorldDomination.Web.Authentication/wiki/Web.config-configuration)
  - global.asax
  - bootstrapper
