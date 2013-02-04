@@ -7,7 +7,7 @@ In your web.config, add a new configSection
          type="WorldDomination.Web.Authentication.Config.ProviderConfiguration, WorldDomination.Web.Authentication" />
 ```
 
-Now dd the `authenticationProviders` element
+Now add the `authenticationProviders` element
 
 ```xml
 <authenticationProviders>
