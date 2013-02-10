@@ -7,6 +7,7 @@
 
 ## Nugets
 - [WorldDomination.Web.Authentication](http://nuget.org/packages/WorldDomination.Web.Authentication/)
+- [WorldDomination.Web.Authentication.Mvc](http://nuget.org/packages/WorldDomination.Web.Authentication.Mvc/)
 - [WorldDomination.Web.Authentication.ExtraProviders](http://nuget.org/packages/WorldDomination.Web.Authentication.ExtraProviders/)
 - [Nancy.Authentication.Web](http://nuget.org/packages/Nancy.Authentication.WorldDomination/)
 
