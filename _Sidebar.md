@@ -2,7 +2,7 @@
  - [[NancyFX Manual Setup]]
  - [[NancyFX Automatic Setup]]
  - MVC Manual Setup
- - MVC Automatic Setup
+ - [[MVC Automatic Setup]]
 
 ### Nugets
  - [WorldDomination.Web.Authentication](http://nuget.org/packages/WorldDomination.Web.Authentication/)

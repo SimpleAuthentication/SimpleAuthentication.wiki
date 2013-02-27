@@ -37,7 +37,7 @@ There's two ways to configure the library, the web.config Configuration way is t
 
 In your global.asax code file, override the where MVC registers it's own thing in `Application_Start`
 
-**Note: ** *This is demonstrated using Autofac for the IoC container of choice, please replace Autofac with your choice.*
+**Note**: *This is demonstrated using Autofac for the IoC container of choice, please replace Autofac with your choice.*
 
 ```csharp
 protected void Application_Start()
