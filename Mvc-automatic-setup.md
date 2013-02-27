@@ -1,6 +1,6 @@
 Automated setup using the `WorldDomination.Web.Authentication.Mvc` provider takes a lot of the effort out of having to setup OAuth in your project, by creating the Redirect and Callback for you, super easy route registration, and providing you with a simple interface to implement what you want to happen when the user has authenticated.
 
-The Install and Setup process is the same as [MVC Manual Setup], without the requirement of setting up Routes.
+The Install and Setup process is the same as [[MVC Manual Setup]], without the requirement of setting up Routes.
 
 This post is similar in content to the blog posts <http://www.philliphaydon.com/2013/02/oauth-with-asp-net-mvc-and-world-domination-authentication>
 
