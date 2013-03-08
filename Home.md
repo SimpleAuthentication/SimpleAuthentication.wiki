@@ -21,7 +21,12 @@ There are 3 main providers that come with the core project, these are:
 Additional providers are available using the `WorldDomination.Web.Authentication.ExtraProviders` nuget, this currently includes:
 
 - GitHub ([GitHub API](http://developer.github.com/v3/oauth/))
-- Windows Live ([Live Connect API](http://msdn.microsoft.com/en-us/library/live/hh243647.aspx))
+- Windows Live ([Live Connect API](http://msdn.microsoft.com/en-us/library/live/hh243647.aspx)) (Will become 1st class citizen in core project)
+- OpenID (implemented, documentation coming soon)
+- Bitbucket (coming soon)
+- Yahoo (coming soon)
+- Instragram (coming soon)
+- Dropbox (coming soon)
 
 
 ***
