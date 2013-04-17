@@ -18,6 +18,8 @@ There are 3 main providers that come with the core project, these are:
 - Google ([Google API](https://code.google.com/apis/console/?pli=1#access))
 - Twitter ([Twitter API](https://dev.twitter.com/))
 
+Note: If you have an issue with Twitter requiring you to re-authorize every time, please read [[Twitter Configuration]].
+
 Additional providers are available using the `WorldDomination.Web.Authentication.ExtraProviders` nuget, this currently includes:
 
 - GitHub ([GitHub API](http://developer.github.com/v3/oauth/))
