@@ -8,6 +8,6 @@ Navigate to your application and go to the `Settings` tab:
 
 Navigate down the page until you get to `Application Type`:
 
-![](images/twitter-signin-setting.jpg)
+<img src="images/twitter-signin-setting.jpg" style="border:1px #000 solid;" />
 
 Tick this setting and save, next time you sign in with twitter the app will automatically redirect back to the website if your app is already authorized. 
