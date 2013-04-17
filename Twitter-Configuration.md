@@ -4,10 +4,10 @@ To fix this all you need to do is sign into the Twitter dev website: <http://dev
 
 Navigate to your application and go to the `Settings` tab:
 
-![](images/twitter-settings-tab.jpg)
+![](images/twitter-settings-tab.png)
 
 Navigate down the page until you get to `Application Type`:
 
-<img src="images/twitter-signin-setting.jpg" style="border:1px #000 solid;" />
+![](images/twitter-signin-setting.png)
 
 Tick this setting and save, next time you sign in with twitter the app will automatically redirect back to the website if your app is already authorized. 
