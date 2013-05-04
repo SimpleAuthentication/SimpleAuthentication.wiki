@@ -17,18 +17,20 @@ There are 3 main providers that come with the core project, these are:
 - Facebook ([Facebook API](http://developers.facebook.com/docs/howtos/login/server-side-login/) - Only step 1 is required)
 - Google ([Google API](https://code.google.com/apis/console/?pli=1#access))
 - Twitter ([Twitter API](https://dev.twitter.com/))
+- Windows Live ([Live Connect API](http://msdn.microsoft.com/en-us/library/live/hh243647.aspx))
 
 Note: If you have an issue with Twitter requiring you to re-authorize every time, please read [[Twitter Configuration]].
 
 Additional providers are available using the `WorldDomination.Web.Authentication.ExtraProviders` nuget, this currently includes:
 
 - GitHub ([GitHub API](http://developer.github.com/v3/oauth/))
-- Windows Live ([Live Connect API](http://msdn.microsoft.com/en-us/library/live/hh243647.aspx)) (Will become 1st class citizen in core project)
 - OpenID (implemented, documentation coming soon)
+- LinkedIn ([LinkedIn API](http://developers.linkedin.com))
 - Bitbucket (coming soon)
 - Yahoo (coming soon)
 - Instragram (coming soon)
 - Dropbox (coming soon)
+- Flickr (coming soon)
 
 
 ***
