@@ -23,6 +23,7 @@ Note: If you have an issue with Twitter requiring you to re-authorize every time
 
 Additional providers are available using the `WorldDomination.Web.Authentication.ExtraProviders` nuget, this currently includes:
 
+- Amazon ([Amazon API](http://login.amazon.com))
 - GitHub ([GitHub API](http://developer.github.com/v3/oauth/))
 - OpenID (implemented, documentation coming soon)
 - LinkedIn ([LinkedIn API](http://developers.linkedin.com))
