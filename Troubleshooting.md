@@ -1,13 +1,15 @@
 If you are having problems authenticating with a provider, using the baked in Tracing code to view what is happening under the hood!
 
+![fancy picture of awesomeness](http://i.imgur.com/MxPDJZL.png)
+
 NOTE 1: Tracing exists only for the CORE providers and the MVC pacakge. Not yet for Nancy module (package) or the extra providers.
 
-NOTE 2: This is [all based upon this sample Mvc website found in the github repo](https://github.com/PureKrome/WorldDomination.Web.Authentication/tree/Tracing/Samples/WorldDomination.Sample.MvcAuto).
+NOTE 2: This is [all based upon this sample Mvc website found in the github repo *tracing* branch](https://github.com/PureKrome/WorldDomination.Web.Authentication/tree/Tracing/Samples/WorldDomination.Sample.MvcAuto).
 
 First up, create your website with the buttons, etc.
 
 Next,
-o) Install the core package and MVC package.
+o) Install the core package and MVC package. *NOTE: has to be PRE-RELEASE*
 eg.
 
 `Install-Package WorldDomination.Web.Authentication.Mvc -pre`
