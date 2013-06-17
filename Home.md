@@ -33,6 +33,9 @@ Additional providers are available using the `WorldDomination.Web.Authentication
 - Dropbox (coming soon)
 - Flickr (coming soon)
 
+## Troubleshooting
+
+Things aren't working? [Here's some instructions](https://github.com/PureKrome/WorldDomination.Web.Authentication/wiki/troubleshooting) to show how you can see what is going on, under the hood.
 
 ***
 
