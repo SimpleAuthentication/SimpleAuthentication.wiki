@@ -20,7 +20,7 @@ So for the 3 providers, the urls will be:
 It is important that you register Google as lowercase, Google is case sensitive and if you don't register it lowercase, it wont work!
 
 ## Installing
-First up, start by installing the package Nancy.Authentication.WorldDomination to your Nancy project.
+First up, start by installing the package WorldDomination.Web.Authentication.Mvc to your Nancy project.
 
 >PM> Install-Package WorldDomination.Web.Authentication.Mvc
 
