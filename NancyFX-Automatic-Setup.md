@@ -53,9 +53,9 @@ public class SampleBootstrapper : DefaultNancyBootstrapper
     {
         base.ConfigureApplicationContainer(container);
 
-        var twitterProvider = new TwitterProvider(TwitterConsumerKey, TwitterConsumerSecret);
-        var facebookProvider = new FacebookProvider(FacebookAppId, FacebookAppSecret);
-        var googleProvider = new GoogleProvider(GoogleConsumerKey, GoogleConsumerSecret);
+        var twitterProvider = new TwitterProvider(new ProviderParams {Key = TwitterConsumerKey, Secret = TwitterConsumerSecret});
+        var facebookProvider = new FacebookProvider(new ProviderParams {Key = FacebookApiId, Secret = FaceBookAppSecret});
+        var googleProvider = new GoogleProvider(new ProviderParams {Key = GoogleConsumerKey, Secret = GoogleConsumerSecret});
 
         var authenticationService = new AuthenticationService();
 
