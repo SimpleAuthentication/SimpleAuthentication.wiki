@@ -35,6 +35,8 @@ Additional providers are available using the `WorldDomination.Web.Authentication
 
 ## Troubleshooting
 
+TODO: [Fake Provider](https://github.com/PureKrome/WorldDomination.Web.Authentication/wiki/FakeProvider) - speed up your testing time!
+TODO: Glimpse docs.
 Things aren't working? [Here's some instructions](https://github.com/PureKrome/WorldDomination.Web.Authentication/wiki/troubleshooting) to show how you can see what is going on, under the hood.
 
 ***
