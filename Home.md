@@ -2,17 +2,16 @@
 
 - [[NancyFX Manual Setup]]
 - [[NancyFX Automatic Setup]]
-- [[MVC Manual Setup]]
 - [[MVC Automatic Setup]]
 
-## Nugets
-- [WorldDomination.Web.Authentication](http://nuget.org/packages/WorldDomination.Web.Authentication/)
-- [WorldDomination.Web.Authentication.Mvc](http://nuget.org/packages/WorldDomination.Web.Authentication.Mvc/)
-- [WorldDomination.Web.Authentication.ExtraProviders](http://nuget.org/packages/WorldDomination.Web.Authentication.ExtraProviders/)
-- [Nancy.Authentication.Web](http://nuget.org/packages/Nancy.Authentication.WorldDomination/)
+## NuGet Packages
+- [SimpleAuthentication.Core](http://nuget.org/packages/SimpleAuthentication.Core/)
+- [SimpleAuthentication.Mvc](http://nuget.org/packages/SimpleAuthentication.Mvc/)
+- [SimpleAuthentication.ExtraProviders](http://nuget.org/packages/SimpleAuthentication.ExtraProviders/)
+- [Nancy.SimpleAuthentication](http://nuget.org/packages/Nancy.SimpleAuthentication/)
 
 ## Available Providers
-There are 3 main providers that come with the core project, these are:
+There are 4 main providers that come with the core project, these are:
 
 - Facebook ([Facebook API](http://developers.facebook.com/docs/howtos/login/server-side-login/) - Only step 1 is required)
 - Google ([Google API](https://code.google.com/apis/console/?pli=1#access))
@@ -21,23 +20,19 @@ There are 3 main providers that come with the core project, these are:
 
 Note: If you have an issue with Twitter requiring you to re-authorize every time, please read [[Twitter Configuration]].
 
-Additional providers are available using the `WorldDomination.Web.Authentication.ExtraProviders` nuget, this currently includes:
+Additional providers are available using the `SimpleAuthentication.ExtraProviders` NuGet currently includes:
 
 - Amazon ([Amazon API](http://login.amazon.com))
 - GitHub ([GitHub API](http://developer.github.com/v3/oauth/))
 - OpenID (implemented, documentation coming soon)
 - LinkedIn ([LinkedIn API](http://developers.linkedin.com))
-- Bitbucket (coming soon)
-- Yahoo (coming soon)
-- Instragram (coming soon)
-- Dropbox (coming soon)
-- Flickr (coming soon)
+- 37 Signals ([37 Signals API](https://github.com/37signals/api/))
 
 ## Troubleshooting
 
-TODO: [Fake Provider](https://github.com/PureKrome/WorldDomination.Web.Authentication/wiki/FakeProvider) - speed up your testing time!
-TODO: Glimpse docs.
-Things aren't working? [Here's some instructions](https://github.com/PureKrome/WorldDomination.Web.Authentication/wiki/troubleshooting) to show how you can see what is going on, under the hood.
+TODO: [Fake Provider](https://github.com/PureKrome/WorldDomination.Web.Authentication/wiki/FakeProvider) - speed up your testing time!  
+TODO: Glimpse docs.  
+Things aren't working? [Here's some instructions](https://github.com/SimpleAuthentication/SimpleAuthentication/wiki/troubleshooting) to show how you can see what is going on, under the hood.
 
 ***
 
