@@ -1,3 +1,5 @@
+# NOTE: THIS DOCUMENT IS NOW OUT OF DATE AS OF 17/07/2013 #
+
 Yes! This library supports test driven development - because everyone knows that we all should be doing TDD with all our .NET applications.
 
 A common scenario of this would be to test your ASP.NET MVC controller methods or your NancyFX modules.
