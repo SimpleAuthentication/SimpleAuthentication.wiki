@@ -5,10 +5,10 @@
  - [[MVC Automatic Setup]]
 
 ### Nugets
-- [Main Library](http://nuget.org/packages/WorldDomination.Web.Authentication/)
-- [Extra Auth Providers](http://nuget.org/packages/WorldDomination.Web.Authentication.ExtraProviders/)
-- [Mvc Auto Setup](http://nuget.org/packages/WorldDomination.Web.Authentication.Mvc/)
-- [NancyFX Auto Setup](http://nuget.org/packages/Nancy.Authentication.WorldDomination/)
+- [Core Library](http://nuget.org/packages/SimpleAuthentication.Core/)
+- [Extra Providers](http://nuget.org/packages/SimpleAuthentication.ExtraProviders)
+- [Mvc Auto Setup](http://nuget.org/packages/SimpleAuthentication.Mvc/)
+- [NancyFX Auto Setup](http://nuget.org/packages/Nancy.SimpleAuthentication/)
 
 ### Provider Configuration
  - [web.config](https://github.com/PureKrome/WorldDomination.Web.Authentication/wiki/Web.config-Configuration)
