@@ -1,3 +1,5 @@
+# NOTE: THIS DOCUMENT IS OUT OF DATE AS OF 17/07/2013 #
+
 Bootstrapper configuration is used to setup providers in NancyFX. You can actually do it anywhere, so long as you register the `AuthenticationService` with your IoC container of choice.
 
 This wiki assumes you're using TinyIoC and registering directly in the bootstrapper. 
