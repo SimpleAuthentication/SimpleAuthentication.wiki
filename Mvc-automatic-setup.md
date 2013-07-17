@@ -1,157 +1,105 @@
-Automated setup using the `WorldDomination.Web.Authentication.Mvc` provider takes a lot of the effort out of having to setup OAuth in your project, by creating the Redirect and Callback for you, super easy route registration, and providing you with a simple interface to implement what you want to happen when the user has authenticated.
+# Preperation
 
-The Install and Setup process is the same as [[MVC Manual Setup]], without the requirement of setting up Routes.
+1. Do you have your Authentication Provider keys?
+2. Are you happy to use the default settings? (ie. default routes, etc?)
 
-This post is similar in content to the blog posts <http://www.philliphaydon.com/2013/02/oauth-with-asp-net-mvc-and-world-domination-authentication>
+# Installation: Overview
+1. This is all based [on this MVC Sample](https://github.com/SimpleAuthentication/SimpleAuthentication/tree/master/Samples/SimpleAuthentication.Sample.MvcAuto).
+1. Add a route to a fake provider.
+2. Install the package(s).
+3. Create your custom code to handle what happens after you've returned to your website.
+4. Test
+5. Swap out the fake provider with a real one.
+6. WIN $$$.
 
-## Creating Keys/Secrets for your Providers
-It is important to note that Routes are pre-defined in the Automated setup, though you can change them if you want to, by implementing your own route definitions. 
+# Installation: Detailed
 
-Because routes are pre-defined, you will need to create your app keys for the URL format:
+### Add a 'Click me' link
+Add a route that starts the login process. This can be a simple `anchor` tag or a `button`, etc.
+`<a href="/authentication/redirect/fakeWhatever">Click me to login with FakeyFake</a>`
+*Take note of the hardcoded route*. (This can be customized later if you need to).
 
-`/authentication/authenticatecallback?providerkey=*provider*`
+### Install the NuGet package
 
-So for the 3 providers, the urls will be:
+![Install-Package SimpleAuthentication.Mvc](http://i.imgur.com/n3oC1bT.png)
 
-- `/authentication/authenticatecallback?providerkey=twitter`
-- `/authentication/authenticatecallback?providerkey=facebook`
-- `/authentication/authenticatecallback?providerkey=google`
+This installs all you need.
 
-It is important that you register Google as lowercase, Google is case sensitive and if you don't register it lowercase, it wont work!
+### Hard part - Custom code, time
+**This is the hard part**.
+You need to create a class which inherits from `SimpleAuthentication.Mvc.IAuthenticationCallbackProvider`. This class handles your own custom logic when you've finished authenticating and want to do something with the user data. For example, do you want to create a new account? Check if the user already exists? Add the user details to a Session? etc.
 
-## Installing
-First up, start by installing the package WorldDomination.Web.Authentication.Mvc to your MVC project.
-
->PM> Install-Package WorldDomination.Web.Authentication.Mvc
-
-This will install the WorldDomination.Web.Authentication package along with it.
-
-You can find the Nuget packages here:
-
-- <http://nuget.org/packages/WorldDomination.Web.Authentication/>
-- <http://nuget.org/packages/WorldDomination.Web.Authentication.Mvc/>
-
-## Configuring WorldDomination.Web.Authentication
-
-There's two ways to configure the library, the web.config Configuration way is the same for both MVC and NancyFX. So this will be shown using the [global.asax](https://github.com/PureKrome/WorldDomination.Web.Authentication/wiki/global.asax-Configuration)
-
-In your global.asax code file, override the where MVC registers it's own thing in `Application_Start`
-
-**Note**: *This is demonstrated using Autofac for the IoC container of choice, please replace Autofac with your choice.*
-
-```csharp
-protected void Application_Start()
-{
-    AreaRegistration.RegisterAllAreas();
-
-    WorldDominationRouteConfig.RegisterRoutes(RouteTable.Routes);
-    RouteConfig.RegisterRoutes(RouteTable.Routes);
-
-    var builder = new ContainerBuilder();
-
-    builder.RegisterControllers(typeof(MvcApplication).Assembly);
-    builder.RegisterControllers(typeof(WorldDominationAuthenticationController).Assembly);
-
-    ConfigureWorldDomination(builder);
-
-    var container = builder.Build();
-
-    DependencyResolver.SetResolver(new AutofacDependencyResolver(container));
-}
-```
-
-Make a call to `WorldDominationRouteConfig.RegisterRoutes(RouteTable.Routes)` passing in the Route table, this wires up the routes that WorldDomination uses, that we defined earlier.
-
-Next you will need to register the the controller, so to your configuration add `builder.RegisterControllers(typeof(WorldDominationAuthenticationController).Assembly)`
-
-This is required so you can inject the AuthenticationService and CallbackProvider. 
-
-The last part is in a separate method below, we pass in the container to wire up the additional information.
-
-```csharp
-private const string TwitterConsumerKey = "*key*";
-private const string TwitterConsumerSecret = "*secret*";
-private const string FacebookAppId = "*key*";
-private const string FacebookAppSecret = "*secret*";
-private const string GoogleConsumerKey = "*key*";
-private const string GoogleConsumerSecret = "*secret*";
-
-protected void ConfigureWorldDomination(ContainerBuilder builder)
-{
-    var twitterProvider = new TwitterProvider(new ProviderParams
-                                                  {
-                                                      Key = TwitterConsumerKey, 
-                                                      Secret = TwitterConsumerSecret
-                                                  });
-    var facebookProvider = new FacebookProvider(new ProviderParams
-                                                    {
-                                                        Key = FacebookApiId, 
-                                                        Secret = FaceBookAppSecret
-                                                    });
-    var googleProvider = new GoogleProvider(new ProviderParams
-                                                {
-                                                    Key = GoogleConsumerKey, 
-                                                    Secret = GoogleConsumerSecret
-                                                 });
-
-    var authenticationService = new AuthenticationService();
-
-    authenticationService.AddProvider(twitterProvider);
-    authenticationService.AddProvider(facebookProvider);
-    authenticationService.AddProvider(googleProvider);
-
-    builder.RegisterInstance(authenticationService).As<IAuthenticationService>();
-    builder.RegisterType<SampleCallbackProvider>().As<IAuthenticationCallbackProvider>();
-}  
-```
-
-Create an instance of each oAuth provider you wish to use and add them to a new instance of the `AuthenticationService`, then register the instance. The `AuthenticationService` only needs to be registered once so register the instance you make.
-
-You will also need to register your own implementation of `SampleCallbackProvider`, the bottom of this wiki details the CallbackProvider.
-
-## Linking in your view
-`WorldDomination.Web.Authentication.Mvc` doesn't have a magical UI for you to slap into your website, you need to do this yourself, and all it requires is some links, this means you get full control and flexibility over creating a UI and don't have to try accommodate to some crappy HTML we could have come up with.
-
-In your UI you will want to create some anchor tags that link to your Redirect route.
-
-Unlike the Manual setup, the routes are pre-defined in the automated setup. So you must ensure the urls are as defined below
-
-The route format is
-
-> /authentication/redirect/{providerkey}
-
-So create links in your webpage that link to the providers you wish to use like so
-
-```html
-<a href="/authentication/redirect/twitter">Login with Twitter</a>
-<a href="/authentication/redirect/facebook">Login with Facebook</a>
-<a href="/authentication/redirect/google">Login with Google</a>
-```
-
-You can use images, text, what ever you want, so long as you link the user to the correct route, everything will be fine.
-
-## Implementing IAuthenticationCallbackProvider
-
-This is the last part, simply create a class and inherit `IAuthenticationCallbackProvider`, we will pass you the `AuthenticateCallbackData` and the `HttpContextBase`, which will allow you to do your thing.
-
-This is where you can Save the user to the Database, authenticate with your own system, create an authentication cookie. What ever you want.
-
-```csharp
-public class SampleCallbackProvider : IAuthenticationCallbackProvider
+Here's a simple class that says: Just return a `View` and you pass all the info to that view.
+```c#
+public class MyAuthenticationCallbackProvider : IAuthenticationCallbackProvider
 {
     public ActionResult Process(HttpContextBase context, AuthenticateCallbackData model)
     {
         return new ViewResult
         {
             ViewName = "AuthenticateCallback",
-            ViewData = new ViewDataDictionary(model)
+            ViewData = new ViewDataDictionary(new AuthenticateCallbackViewModel
+            {
+                AuthenticatedClient = model.AuthenticatedClient,
+                Exception = model.Exception,
+                ReturnUrl = model.ReturnUrl
+            })
+        };
+    }
+
+    public ActionResult OnRedirectToAuthenticationProviderError(HttpContextBase context, string errorMessage)
+    {
+        return new ViewResult
+        {
+            ViewName = "AuthenticateCallback",
+            ViewData = new ViewDataDictionary(new IndexViewModel
+            {
+                ErrorMessage = errorMessage
+            })
         };
     }
 }
 ```
 
-Although [this sample](https://gist.github.com/4674109) is written for NancyFX, the same general idea applies, you simply take the data we give you, wire it up however you want to your system, and bam you're done.
+Here's another sample class that says: just redirect back to the home page.
+```c#
+public class MyAuthenticationCallbackProvider : IAuthenticationCallbackProvider
+{
+    public ActionResult Process(HttpContextBase context, AuthenticateCallbackData model)
+    {
+        return new RedirectResult("/", true);
+    }
 
-There are currently no helpers so the results you return need to be created manually as you can see.
+    public ActionResult OnRedirectToAuthenticationProviderError(HttpContextBase context, string errorMessage)
+    {
+        return new RedirectResult("/", true);
+    }
+}
+```
 
-The return `new ViewResult` is identical to what would happen if you were to call `View('AuthenticationCallback', model);` inside your action, because `View` is just a nice helper defined on the base controller. 
+### Show me the User!
+Now create a View called `\Views\SimpeAuthentication\AuthenticateCallback.cshtml` and render whatever data you need.
+
+### Nearly there ...
+To leverage the new class you just made, you need to use Dependency Injection.
+
+So this is how you can set it up using [AutoFac](https://code.google.com/p/autofac/)
+
+```c#
+var builder = new ContainerBuilder();
+builder.RegisterType<MyAuthenticationCallbackProvider>().As<IAuthenticationCallbackProvider>();
+```
+
+### Blast off! Test the new code!
+Test it! Run the web application and try logging in. You will get some fake data now showing :)
+
+### Lets keep it real, please.
+Change to a real provider? Change the `<a href>` code to:
+`<a href="/authentication/redirect/**providerName**>Click here to login to your "provider name"</a>`
+So i just replaced `FakeWhaver` with a real provider name: Facebook, Google, Twitter or WindowsLive.
+
+Open up your `web.config` file and add in your Facebook or Google public/private keys.
+
+### It really works!
+Refresh the login page and test logging in :)
+
