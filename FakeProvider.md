@@ -4,7 +4,8 @@
 
 Create a link/button with the route: `/authentication/redirect/fakePewPew`
 
-and that's it! 
+and that's it!  
+Pro Tip: you can have as many `<a href=".../fake*" />` as you want on an html page.
 
 ## What is it?
 This is a fake authentication provider which means you don't leave your website to authenticate. It redirects straight back at your site. By default, it will return some hardcoded Access Token and UserInformation data, but you can customise that to return custom data.
