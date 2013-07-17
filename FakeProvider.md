@@ -1,5 +1,11 @@
 # The Fake Authentication Provider
 
+## TL;DR;
+
+Create a link/button with the route: `/authentication/redirect/fakePewPew`
+
+and that's it! 
+
 ## What is it?
 This is a fake authentication provider which means you don't leave your website to authenticate. It redirects straight back at your site. By default, it will return some hardcoded Access Token and UserInformation data, but you can customise that to return custom data.
 
@@ -24,6 +30,8 @@ So you just hardcode your html link.
 
 For example: We want to offer a normal Google Login button and a FakeGoogle login button.
 
+`<a href="/authentication/redirect/fakegoogle">Click here to Sign In with your Google account</a>`
+
 TODO: Grab a screenshot.
 
 ## What data is returned?
@@ -31,4 +39,13 @@ TODO: Grab a screenshot.
 1. Default data.
 2. Programatically configure data (server side)
 3. Programatically configure data (client side via route hacking).
-        
+
+## Advanced settings
+
+You can define your own UserInformation data to returned.
+
+TODO: Show code example wiring up hard coded User Information.
+
+You can pretend an error has occurred with the provider, to handle testing that scenario. Eg. the user didn't agree to accept what is being shared.
+
+TODO: show code example of wiring up hard coded exceptions.        
