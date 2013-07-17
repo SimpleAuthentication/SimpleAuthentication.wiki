@@ -4,7 +4,7 @@
  - MVC Manual Setup
  - [[MVC Automatic Setup]]
 
-### Nugets
+### NuGet Packages
 - [Core Library](http://nuget.org/packages/SimpleAuthentication.Core/)
 - [Extra Providers](http://nuget.org/packages/SimpleAuthentication.ExtraProviders)
 - [Mvc Auto Setup](http://nuget.org/packages/SimpleAuthentication.Mvc/)
