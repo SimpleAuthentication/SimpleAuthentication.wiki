@@ -4,7 +4,7 @@ In your web.config, add a new configSection
 
 ```xml
 <section name="authenticationProviders"
-         type="WorldDomination.Web.Authentication.Config.ProviderConfiguration, WorldDomination.Web.Authentication" />
+         type="SimpleAuthentication.Core.Config.ProviderConfiguration, SimpleAuthentication" />
 ```
 
 Now add the `authenticationProviders` element
