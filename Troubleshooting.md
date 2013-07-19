@@ -7,17 +7,18 @@ NOTE 1: Tracing exists only for the CORE providers and the MVC pacakge. Not yet 
 First up, create your website with the buttons, etc.
 
 Next,
-o) Install the core package and MVC package. *NOTE: has to be PRE-RELEASE*
+o) Install the core package and MVC package.
 eg.
 
-`Install-Package WorldDomination.Web.Authentication.Mvc -pre`
+`Install-Package SimpleAuthentication.Mvc`
 
 (that will install both CORE and MVC).
 
-o) Install the glimpse plugin :) This makes it easy to see what is happening under the hood.
+o) Install the glimpse plugins :) This makes it easy to see what is happening under the hood.
 eg.
 
-`Install-Package Glimpse.Mvc4`
+`Install-Package Glimpse.Mvc4`  
+`Install-Package Glimpse.SimpleAuthentication`
 
 o) Finally, add some tracing settings to your website. Lets just see *everything* right now. Edit your `web.config` by adding this:
 
