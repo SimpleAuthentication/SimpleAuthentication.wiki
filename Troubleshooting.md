@@ -2,9 +2,7 @@ If you are having problems authenticating with a provider, using the baked in Tr
 
 ![fancy picture of awesomeness](http://i.imgur.com/MxPDJZL.png)
 
-NOTE 1: Tracing exists only for the CORE providers and the MVC pacakge. Not yet for Nancy module (package) or the extra providers.
-
-NOTE 2: This is [all based upon this sample Mvc website found in the github repo *tracing* branch](https://github.com/PureKrome/WorldDomination.Web.Authentication/tree/Tracing/Samples/WorldDomination.Sample.MvcAuto).
+NOTE 1: Tracing exists only for the CORE providers and the MVC pacakge. Not yet for Nancy module (package) or the extra providers. A such, this is [all based upon this sample Mvc website](https://github.com/SimpleAuthentication/SimpleAuthentication/tree/master/Samples/SimpleAuthentication.Sample.MvcAuto).
 
 First up, create your website with the buttons, etc.
 
