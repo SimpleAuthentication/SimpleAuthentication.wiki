@@ -88,6 +88,7 @@ So this is how you can set it up using [AutoFac](https://code.google.com/p/autof
 ```c#
 var builder = new ContainerBuilder();
 builder.RegisterType<MyAuthenticationCallbackProvider>().As<IAuthenticationCallbackProvider>();
+builder.RegisterControllers(typeof(SimpleAuthenticationController).Assembly);
 ```
 
 ### Blast off! Test the new code!
@@ -102,4 +103,3 @@ Open up your `web.config` file and add in your Facebook or Google public/private
 
 ### It really works!
 Refresh the login page and test logging in :)
-
