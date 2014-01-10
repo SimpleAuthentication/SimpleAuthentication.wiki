@@ -85,10 +85,18 @@ To leverage the new class you just made, you need to use Dependency Injection.
 
 So this is how you can set it up using [AutoFac](https://code.google.com/p/autofac/)
 
+Install [AutoFac] (http://www.nuget.org/packages/Autofac/) and [AutoFac MVC 4 Integration] (http://www.nuget.org/packages/Autofac.Mvc4/) 
+
 ```c#
 var builder = new ContainerBuilder();
-builder.RegisterType<MyAuthenticationCallbackProvider>().As<IAuthenticationCallbackProvider>();
+
+builder.RegisterType<SampleMvcAutoAuthenticationCallbackProvider>().As<IAuthenticationCallbackProvider>();
+builder.RegisterControllers(typeof(MvcApplication).Assembly);
 builder.RegisterControllers(typeof(SimpleAuthenticationController).Assembly);
+builder.RegisterType<CookieCache>().As<ICache>();
+
+var container = builder.Build();
+DependencyResolver.SetResolver(new AutofacDependencyResolver(container));
 ```
 
 ### Blast off! Test the new code!
