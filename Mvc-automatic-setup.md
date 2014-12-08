@@ -1,4 +1,4 @@
-# Preperation
+# Preparation
 
 1. Do you have your Authentication Provider keys?
 2. Are you happy to use the default settings? (ie. default routes, etc?)
