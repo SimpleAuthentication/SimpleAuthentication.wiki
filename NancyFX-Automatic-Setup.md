@@ -33,11 +33,32 @@ You can find the Nuget packages here:
 - <http://www.nuget.org/packages/SimpleAuthentication.Core/>
 - <http://nuget.org/packages/Nancy.SimpleAuthentication/>
 
-## Configuring WorldDomination.Web.Authentication
+## Implementing IAuthenticationCallbackProvider
+
+To specify what to do once the user is authenticated simply create a class and inherit `IAuthenticationCallbackProvider`, we will pass you the `AuthenticateCallbackData` and the `NancyModule`, which will allow you to do your thing.
+
+This is where you can Save the user to the Database, authenticate with your own system, create an authentication cookie. What ever you want.
+
+```csharp
+public class SampleAuthenticationCallbackProvider : IAuthenticationCallbackProvider
+{
+    public dynamic Process(NancyModule nancyModule, AuthenticateCallbackData model)
+    {
+        return nancyModule.Negotiate.WithView("AuthenticateCallback").WithModel(model);
+    }
+}
+```
+
+This is a very very basic scenario that we use in the Samples product, where we simply pass the data to the view and render it. JabbR has a more complex implementation that you can see here <https://gist.github.com/4674109>
+
+
+## Configuring AuthenticationProviderFactory
 
 There's two ways to configure the library, the [[web.config Configuration]] way is the same for both MVC and NancyFX. So this will be shown using the Bootstrapper.
 
-In your Bootstrapper, override the `ConfigureApplicationContainer`, create an instance of your
+In your Bootstrapper, override the `ConfigureApplicationContainer`, create an instance of Providers and configure them.
+
+Also note that you have to add your newly created CallbackProvider to the container.
 
 ```csharp
 public class SampleBootstrapper : DefaultNancyBootstrapper
@@ -52,18 +73,18 @@ public class SampleBootstrapper : DefaultNancyBootstrapper
     protected override void ConfigureApplicationContainer(TinyIoCContainer container)
     {
         base.ConfigureApplicationContainer(container);
+            
+        var twitterProvider = new TwitterProvider(new ProviderParams { PublicApiKey = TwitterConsumerKey, SecretApiKey = TwitterConsumerSecret });
+        var facebookProvider = new FacebookProvider(new ProviderParams { PublicApiKey = FacebookAppId, SecretApiKey = FacebookAppSecret });
+        var googleProvider = new GoogleProvider(new ProviderParams { PublicApiKey = GoogleConsumerKey, SecretApiKey = GoogleConsumerSecret });
 
-        var twitterProvider = new TwitterProvider(new ProviderParams {Key = TwitterConsumerKey, Secret = TwitterConsumerSecret});
-        var facebookProvider = new FacebookProvider(new ProviderParams {Key = FacebookApiId, Secret = FaceBookAppSecret});
-        var googleProvider = new GoogleProvider(new ProviderParams {Key = GoogleConsumerKey, Secret = GoogleConsumerSecret});
+        var authenticationProviderFactory = new AuthenticationProviderFactory();
 
-        var authenticationService = new AuthenticationService();
+        authenticationProviderFactory.AddProvider(twitterProvider);
+        authenticationProviderFactory.AddProvider(facebookProvider);
+        authenticationProviderFactory.AddProvider(googleProvider);
 
-        authenticationService.AddProvider(twitterProvider);
-        authenticationService.AddProvider(facebookProvider);
-        authenticationService.AddProvider(googleProvider);
-
-        container.Register<IAuthenticationService>(authenticationService);
+        container.Register<IAuthenticationCallbackProvider>(new SampleAuthenticationCallbackProvider());
     }   
 }
 ```
@@ -89,23 +110,5 @@ So create links in your webpage that link to the providers you wish to use like 
 ```
 
 You can use images, text, what ever you want, so long as you link the user to the correct route, everything will be fine.
-
-## Implementing IAuthenticationCallbackProvider
-
-This is the last part, simply create a class and inherit `IAuthenticationCallbackProvider`, we will pass you the `AuthenticateCallbackData` and the `NancyModule`, which will allow you to do your thing.
-
-This is where you can Save the user to the Database, authenticate with your own system, create an authentication cookie. What ever you want.
-
-```csharp
-public class SampleAuthenticationCallbackProvider : IAuthenticationCallbackProvider
-{
-    public dynamic Process(NancyModule nancyModule, AuthenticateCallbackData model)
-    {
-        return nancyModule.Negotiate.WithView("AuthenticateCallback").WithModel(model);
-    }
-}
-```
-
-This is a very very basic scenario that we use in the Samples product, where we simply pass the data to the view and render it. JabbR has a more complex implementation that you can see here <https://gist.github.com/4674109>
 
 That's all there is to it. 
