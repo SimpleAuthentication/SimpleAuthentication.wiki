@@ -46,6 +46,11 @@ public class SampleAuthenticationCallbackProvider : IAuthenticationCallbackProvi
     {
         return nancyModule.Negotiate.WithView("AuthenticateCallback").WithModel(model);
     }
+
+    public dynamic OnRedirectToAuthenticationProviderError(NancyModule nancyModule, string errorMessage)
+    {
+        throw new System.NotImplementedException();
+    }
 }
 ```
 
