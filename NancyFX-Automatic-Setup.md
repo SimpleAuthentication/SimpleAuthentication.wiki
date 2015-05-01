@@ -49,7 +49,7 @@ public class SampleAuthenticationCallbackProvider : IAuthenticationCallbackProvi
 
     public dynamic OnRedirectToAuthenticationProviderError(NancyModule nancyModule, string errorMessage)
     {
-        throw new System.NotImplementedException();
+        throw new System.NotImplementedException(); // Provider canceled auth or it failed for some reason e. g. user canceled it
     }
 }
 ```
