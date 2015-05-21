@@ -37,7 +37,7 @@ You can find the Nuget packages here:
 
 To specify what to do once the user is authenticated simply create a class and inherit `IAuthenticationCallbackProvider`, we will pass you the `AuthenticateCallbackData` and the `NancyModule`, which will allow you to do your thing.
 
-This is where you can Save the user to the Database, authenticate with your own system, create an authentication cookie. What ever you want.
+This is where you can Save the user to the Database, authenticate with your own system, create an authentication cookie. What ever you want.  Consider using Nancy Forms Authentication to manage your cookies, it can be used without a login form if you prefer.
 
 ```csharp
 public class SampleAuthenticationCallbackProvider : IAuthenticationCallbackProvider
