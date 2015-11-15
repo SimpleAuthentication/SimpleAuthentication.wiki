@@ -34,13 +34,11 @@ public class SampleBootstrapper : DefaultNancyBootstrapper
         var facebookProvider = new FacebookProvider(FacebookAppId, FacebookAppSecret);
         var googleProvider = new GoogleProvider(GoogleConsumerKey, GoogleConsumerSecret);
 
-        var authenticationService = new AuthenticationService();
+        AuthenticationProviderFactory providerFactory = new AuthenticationProviderFactory();
 
-        authenticationService.AddProvider(twitterProvider);
-        authenticationService.AddProvider(facebookProvider);
-        authenticationService.AddProvider(googleProvider);
-
-        container.Register<IAuthenticationService>(authenticationService);
+        providerFactory.AddProvider(twitterProvider);
+        providerFactory.AddProvider(facebookProvider);
+        providerFactory.AddProvider(googleProvider);
     }   
 }
 ```
