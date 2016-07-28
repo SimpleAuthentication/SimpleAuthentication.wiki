@@ -1,7 +1,7 @@
 ### Setup
- - [[NancyFX Manual Setup]]
+ - NancyFX Manual Setup
  - [[NancyFX Automatic Setup]]
- - MVC Manual Setup
+ - [[MVC Manual Setup]]
  - [[MVC Automatic Setup]]
 
 ### NuGet Packages
